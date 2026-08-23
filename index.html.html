@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #fbe6f4;
+    --lilac: #eadffb;
+    --purple-deep: #5b2a72;
+    --purple-mid: #9a4fc9;
+    --pink-accent: #e85d9e;
+    --pink-deep: #c23f86;
+    --pink-darker: #a52f70;
+    --paper: #fffaf4;
+    --paper-line: #f4d9ea;
+    --shadow: rgba(107, 46, 120, 0.25);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    overflow-x:hidden;
+  }
+
+  body{
+    min-height:100vh;
+    font-family:'Quicksand', sans-serif;
+    background: radial-gradient(circle at 20% 20%, #fdeefa 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, #eee0fb 0%, transparent 40%),
+                radial-gradient(circle at 50% 90%, #f8d9ec 0%, transparent 50%),
+                linear-gradient(160deg, var(--blush) 0%, var(--lilac) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+
+  /* ---------- floating hearts background ---------- */
+  .hearts-bg{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .heart{
+    position:absolute;
+    bottom:-40px;
+    color: var(--pink-accent);
+    opacity:0.55;
+    font-size:18px;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 0 6px rgba(232,93,158,0.25));
+  }
+  .heart.alt{ color: var(--purple-mid); }
+
+  @keyframes floatUp{
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%  { opacity:0.6; }
+    50%  { transform: translateY(-52vh) translateX(18px) rotate(15deg); }
+    90%  { opacity:0.5; }
+    100% { transform: translateY(-104vh) translateX(-14px) rotate(-10deg); opacity:0; }
+  }
+
+  /* ---------- scene ---------- */
+  .scene{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:520px;
+    padding: 32px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .heading{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    color: var(--purple-deep);
+    font-size: clamp(28px, 7vw, 42px);
+    margin: 0 0 6px 0;
+    text-align:center;
+    letter-spacing: 0.5px;
+  }
+
+  .hint{
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--pink-deep);
+    margin: 0 0 34px 0;
+    text-align:center;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{ opacity:0.55; }
+    50%{ opacity:1; }
+  }
+
+  /* ---------- envelope ---------- */
+  .envelope-wrap{
+    perspective: 1400px;
+    transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s;
+  }
+
+  .envelope{
+    position:relative;
+    width: min(320px, 78vw);
+    height: min(210px, 51vw);
+    cursor:pointer;
+  }
+
+  .env-shadow{
+    position:absolute;
+    left:8%;
+    right:8%;
+    bottom:-18px;
+    height:18px;
+    background: var(--shadow);
+    filter: blur(10px);
+    border-radius:50%;
+    transition: opacity 0.5s ease;
+  }
+
+  .env-back{
+    position:absolute;
+    inset:0;
+    background: linear-gradient(150deg, #f7b8dc 0%, #e58cc4 55%, #d873b6 100%);
+    border-radius:10px;
+    box-shadow: 0 18px 30px -12px var(--shadow);
+  }
+
+  .letter-peek{
+    position:absolute;
+    left:10%;
+    right:10%;
+    top:14%;
+    bottom:8%;
+    background: var(--paper);
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    transform: translateY(6px);
+    transition: transform 0.55s ease 0.35s;
+    z-index:2;
+  }
+
+  .env-pocket{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    overflow:hidden;
+  }
+  .env-pocket::before, .env-pocket::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    width:0; height:0;
+    border-style:solid;
+  }
+  .env-pocket::before{
+    left:0;
+    border-width: 0 0 108px 160px;
+    border-color: transparent transparent #d3428f transparent;
+  }
+  .env-pocket::after{
+    right:0;
+    border-width: 108px 160px 0 0;
+    border-color: transparent #e457a2 transparent transparent;
+  }
+
+  .env-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:60%;
+    clip-path: polygon(0 0, 100% 0, 50% 92%);
+    background: linear-gradient(160deg, #e072b3 0%, #c9448f 100%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.7s cubic-bezier(.6,.1,.3,1);
+    z-index:5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  .seal{
+    position:absolute;
+    top:46%;
+    left:50%;
+    width:52px;
+    height:52px;
+    transform: translate(-50%,-50%) scale(1);
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #f1a3cf, var(--pink-darker) 70%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    color:#fff5fa;
+    box-shadow: 0 4px 10px rgba(165,47,112,0.5), inset 0 0 0 2px rgba(255,255,255,0.25);
+    z-index:6;
+    transition: transform 0.5s cubic-bezier(.5,-0.3,.5,1.4), opacity 0.4s ease;
+  }
+
+  .envelope:hover .seal{ transform: translate(-50%,-50%) scale(1.06); }
+
+  /* open state */
+  .envelope.opening .env-flap{
+    transform: rotateX(180deg);
+    z-index:1;
+  }
+  .envelope.opening .seal{
+    transform: translate(-50%,-70px) scale(0.4) rotate(25deg);
+    opacity:0;
+  }
+  .envelope.opening .letter-peek{
+    transform: translateY(-46px);
+  }
+
+  .envelope-wrap.fade-out{
+    opacity:0;
+    transform: scale(0.85) translateY(10px);
+    pointer-events:none;
+  }
+
+  /* ---------- letter card ---------- */
+  .letter-card{
+    position:fixed;
+    top:50%; left:50%;
+    width:min(440px, 88vw);
+    max-height: 82vh;
+    overflow-y:auto;
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 34px 30px 28px;
+    box-shadow: 0 30px 60px -15px rgba(91,42,114,0.45);
+    transform: translate(-50%,-50%) rotateX(20deg) scale(0.85);
+    opacity:0;
+    pointer-events:none;
+    transition: transform 0.7s cubic-bezier(.2,.7,.3,1), opacity 0.6s ease;
+    z-index:10;
+    background-image: repeating-linear-gradient(var(--paper) 0 31px, var(--paper-line) 31px 32px);
+    background-position: 0 62px;
+  }
+
+  .letter-card.visible{
+    transform: translate(-50%,-50%) rotateX(0deg) scale(1);
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .letter-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:32px;
+    background: var(--paper);
+  }
+
+  .letter-inner{
+    position:relative;
+  }
+
+  .heart-divider{
+    text-align:center;
+    color: var(--pink-accent);
+    font-size:15px;
+    margin-bottom:14px;
+    letter-spacing:6px;
+  }
+
+  .letter-greeting{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    color: var(--purple-deep);
+    font-size: clamp(24px, 6vw, 30px);
+    margin: 0 0 14px 0;
+  }
+
+  .letter-body{
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(18px, 4.4vw, 20px);
+    line-height: 1.85;
+    color:#4a3550;
+    margin: 0 0 18px 0;
+    font-style: italic;
+  }
+
+  .letter-sign{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    color: var(--pink-deep);
+    font-size: clamp(22px, 5.5vw, 26px);
+    text-align:right;
+    margin: 22px 0 0 0;
+  }
+
+  .close-btn{
+    position:absolute;
+    top:10px;
+    right:12px;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    border:none;
+    background: var(--lilac);
+    color: var(--purple-deep);
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .close-btn:hover{ background: #ddc7f5; transform: scale(1.08); }
+
+  .backdrop{
+    position:fixed;
+    inset:0;
+    background: rgba(91,42,114,0.25);
+    backdrop-filter: blur(3px);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.5s ease;
+    z-index:9;
+  }
+  .backdrop.visible{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .heart{ animation: none; display:none; }
+    .hint{ animation:none; }
+    *{ transition-duration: 0.2s !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="scene">
+    <h1 class="heading">A letter, just for you</h1>
+    <p class="hint" id="hintText">tap the seal to open</p>
+
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="env-shadow"></div>
+        <div class="env-back"></div>
+        <div class="letter-peek"></div>
+        <div class="env-pocket"></div>
+        <div class="env-flap"></div>
+        <div class="seal">💜</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="letter-card" id="letterCard">
+    <button class="close-btn" id="closeBtn" aria-label="Close letter">×</button>
+    <div class="letter-inner">
+      <div class="heart-divider">♡ ♡ ♡</div>
+      <p class="letter-greeting">Hey Srujan,</p>
+      <p class="letter-body">
+        This is a small surprise that I have made for you. I know everything
+        will get better — let's give each other a chance. Let's make this
+        happen for one last time; let's not give up on each other. This time,
+        let's promise that we won't hurt each other, and that we'll try to
+        understand one another and respect each other's feelings. I cannot
+        imagine a life without you — you are the best gift I have ever got.
+        You are my RARE gem.
+      </p>
+      <p class="letter-sign">— Always</p>
+    </div>
+  </div>
+
+<script>
+  // floating hearts
+  const heartsBg = document.getElementById('heartsBg');
+  const symbols = ['♡','❤','💗'];
+  const heartCount = window.innerWidth < 500 ? 12 : 20;
+  for(let i=0;i<heartCount;i++){
+    const h = document.createElement('span');
+    h.className = 'heart' + (i % 3 === 0 ? ' alt' : '');
+    h.textContent = symbols[i % symbols.length];
+    const left = Math.random()*100;
+    const duration = 9 + Math.random()*10;
+    const delay = Math.random()*10;
+    const size = 12 + Math.random()*16;
+    h.style.left = left + 'vw';
+    h.style.animationDuration = duration + 's';
+    h.style.animationDelay = delay + 's';
+    h.style.fontSize = size + 'px';
+    heartsBg.appendChild(h);
+  }
+
+  const envelope = document.getElementById('envelope');
+  const envelopeWrap = document.getElementById('envelopeWrap');
+  const letterCard = document.getElementById('letterCard');
+  const backdrop = document.getElementById('backdrop');
+  const closeBtn = document.getElementById('closeBtn');
+  const hintText = document.getElementById('hintText');
+
+  let opened = false;
+
+  function openLetter(){
+    if(opened) return;
+    opened = true;
+    hintText.style.opacity = '0';
+    envelope.classList.add('opening');
+
+    setTimeout(() => {
+      envelopeWrap.classList.add('fade-out');
+      backdrop.classList.add('visible');
+      letterCard.classList.add('visible');
+    }, 650);
+  }
+
+  function closeLetter(){
+    letterCard.classList.remove('visible');
+    backdrop.classList.remove('visible');
+    setTimeout(() => {
+      envelopeWrap.classList.remove('fade-out');
+      envelope.classList.remove('opening');
+      hintText.style.opacity = '1';
+      opened = false;
+    }, 500);
+  }
+
+  envelope.addEventListener('click', openLetter);
+  closeBtn.addEventListener('click', closeLetter);
+  backdrop.addEventListener('click', closeLetter);
+</script>
+</body>
+</html>
